@@ -93,7 +93,7 @@ scripts/             補助スクリプト（gen-image.sh: Codex CLI 経由の�
   ├── schemas/       JSON-LD テンプレート
   ├── brand-identity.md
   ├── entity-dictionary.md
-  └── github-actions.md   .github/workflows/ 編集時の方針（GitHub Actions のキャッシュ方針）
+  └── github-actions.md   .github/workflows/ 編集時の方針（Fandhe-AI/actions の参照方針・GitHub Actions のキャッシュ方針）
 .claude/skills/      スキル定義
 ```
 

@@ -5,7 +5,12 @@ paths:
 
 # GitHub Actions ルール
 
-`.github/workflows/` を編集するときの方針。現在はキャッシュ方針のみを定める。
+`.github/workflows/` を編集するときの方針。Fandhe-AI/actions の参照方針とキャッシュ方針を定める。
+
+## Fandhe-AI/actions の参照方針
+
+- 本リポジトリの ai-review は Fandhe-AI/actions の reusable workflow をコミット SHA で固定して呼ぶ（手元の wrapper `.github/workflows/ai-review.yml` が `ai-review-multi.yml@<SHA>` を呼ぶ）。上流の更新は手で SHA を差し替える。`@latest` へ戻す変更は行わない（`update-external.yml` は Fandhe-AI/actions の `@latest` 特例のまま `@latest` で呼ぶ）
+- 例外（2026-12-07・オーナー判断）: `ai-review-multi.yml` は中の provider ごとのレビュー（`ai-review.yml`）を上流が `@latest` で呼ぶ。SHA 固定が効くのは外側の multi（gate の判定と `needs` の構成）までで、中の `ai-review.yml@latest` は Fandhe-AI/actions の `@latest` 特例の範囲として受け入れる。理由: ランナーグループ `ai-review-public` は `ai-review.yml@refs/tags/latest` のジョブだけを受け付けるため、中を SHA にするとランナーが割り当たらない。これを SHA 固定の解除として扱わない
 
 ## キャッシュ方針
 
