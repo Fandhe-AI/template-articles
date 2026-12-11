@@ -10,14 +10,11 @@
 # （Fandhe-AI/agent-cli-skills イシュー #261）。移行前ファイルが直接ピンしていた
 # `submodule-update@c80ff94f229f86ba9e08723948c4dee0e1fb66bf` は、以後 reusable workflow 側が集中管理する。
 #
-# 参照 SHA の検証記録（2026-08-17 実測）:
-# - 到達性: `gh api repos/Fandhe-AI/actions/compare/main...8dea43ee40a7137f47fa974df2f297d1938ac48c`
-#   → `{"status":"identical","ahead_by":0,"behind_by":0}`。upstream main の祖先であることを
-#   確認した（実測時点では main の tip そのもの）。以後 main が進めば status は behind へ
-#   変わるが、`ahead_by: 0` が保たれる限り祖先である事実は変わらない
-# - コミット: feat(update-external): 古い日次更新 PR の自動 close をオプトインで追加 (#80)
-#   （2026-08-17T06:30:27Z）
-# - 入力契約: 同 SHA の `.github/workflows/update-external.yml` を contents API で取得し
+# 参照の検証記録（2026-08-17 実測）:
+# - 参照方式: 可変タグ `@latest` で参照する（Fandhe-AI/actions は例外なく `@latest`。`.claude/rules/github-actions.md`）。
+#   `latest` は上流 main への push のたびに付け替わり、Dependabot の追従対象外で上流の変更が即座に反映されるため、
+#   入力契約が変わったときは本記録を手で更新する
+# - 入力契約: 実測時点の `.github/workflows/update-external.yml` を contents API で取得し
 #   `on.workflow_call` を確認。inputs 11 件（target / runner-json / base-branch /
 #   enable-submodule / enable-skills / submodule-auto-merge{,-allowlist} /
 #   skills-auto-merge{,-allowlist} / submodule-close-superseded / skills-close-superseded）・
@@ -29,8 +26,6 @@
 # - 実行時間上限: 呼び出し先ジョブは validate-inputs 5 分・submodule 10 分・skills 15 分の
 #   `timeout-minutes` を持つ（移行前の各ジョブと同値）。reusable workflow を呼ぶジョブ自身には
 #   `timeout-minutes` を設定できないため、上限は上流のこの契約で担保される
-# - タグ未公開（0 tags / 0 releases）のため SHA 固定が必須で、Dependabot による自動更新は
-#   効かない。上流更新時は本記録ごと手で差し替える
 #
 # runner 選択の根拠（移行前ファイルから引き継ぎ）:
 # 本リポジトリは public のため、組織の runner 方針に従い GitHub ホステッド（ubuntu-latest）を
@@ -65,7 +60,7 @@ concurrency:
 
 jobs:
   update-external:
-    # Fandhe-AI/actions はタグ未公開のため main 追従の最新コミット SHA に固定する
+    # Fandhe-AI/actions は可変タグ `@latest` で参照する（上流 main へ自動追従）
     uses: Fandhe-AI/actions/.github/workflows/update-external.yml@latest
     permissions:
       contents: read
