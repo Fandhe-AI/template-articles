@@ -9,8 +9,9 @@ paths:
 
 ## Fandhe-AI/actions の参照方針
 
-- 本リポジトリの ai-review は Fandhe-AI/actions の reusable workflow をコミット SHA で固定して呼ぶ（手元の wrapper `.github/workflows/ai-review.yml` が `ai-review-multi.yml@<SHA>` を呼ぶ）。上流の更新は手で SHA を差し替える。`@latest` へ戻す変更は行わない（`update-external.yml` は Fandhe-AI/actions の `@latest` 特例のまま `@latest` で呼ぶ）
-- 例外（2026-12-07・オーナー判断）: `ai-review-multi.yml` は中の provider ごとのレビュー（`ai-review.yml`）を上流が `@latest` で呼ぶ。SHA 固定が効くのは外側の multi（gate の判定と `needs` の構成）までで、中の `ai-review.yml@latest` は Fandhe-AI/actions の `@latest` 特例の範囲として受け入れる。理由: ランナーグループ `ai-review-public` は `ai-review.yml@refs/tags/latest` のジョブだけを受け付けるため、中を SHA にするとランナーが割り当たらない。これを SHA 固定の解除として扱わない
+- `Fandhe-AI/actions` への参照（reusable workflow・composite action）は、例外なく可変タグ `@latest` で呼ぶ（組織方針。`ai-review.yml` が `ai-review-multi.yml@latest`、`update-external.yml` が `update-external.yml@latest` を呼ぶ）。上流の更新は `latest` タグの付け替えで自動的に反映される
+- 当初は `ai-review.yml` を commit SHA で固定していたが、2026-12-11 のオーナー判断で SHA 固定の例外を撤回した。SHA 固定へ戻す変更は行わない。`@latest` 参照先の入力契約が変わったときは、各 workflow の `with` / `secrets` と検証記録を手で更新する
+- 第三者・公式の action は従来どおり commit SHA で固定する
 
 ## キャッシュ方針
 
