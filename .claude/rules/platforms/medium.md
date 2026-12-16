@@ -1,3 +1,14 @@
+---
+paths:
+  - "medium/**"
+  - "note/**"
+  - "scripts/gen-image.sh"
+  - "articles/*/05-medium.md"
+  - "articles/*/05-note.md"
+  - "_templates/05-medium.md"
+  - "_templates/05-note.md"
+---
+
 # Medium プラットフォーム仕様
 
 Medium（https://medium.com）で**英語記事**を公開する際の仕様・制約・変換ルールをまとめたリファレンス。

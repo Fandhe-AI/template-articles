@@ -1,3 +1,10 @@
+---
+paths:
+  - "articles/*/05-zenn.md"
+  - "zenn/**"
+  - "_templates/05-zenn.md"
+---
+
 # Phase 5（Zenn）: Zenn 公開変換プロンプト
 
 このプロンプトは **Zenn Publisher** エージェントが Phase 5 で使用する。

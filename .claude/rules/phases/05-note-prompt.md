@@ -1,3 +1,10 @@
+---
+paths:
+  - "articles/*/05-note.md"
+  - "note/**"
+  - "_templates/05-note.md"
+---
+
 # Phase 5（note）: note 公開変換プロンプト
 
 このプロンプトは **note Publisher** エージェントが Phase 5 で使用する。

@@ -1,3 +1,10 @@
+---
+paths:
+  - "articles/*/05-medium.md"
+  - "medium/**"
+  - "_templates/05-medium.md"
+---
+
 # Phase 5（Medium）: Medium 公開変換プロンプト
 
 このプロンプトは **Medium Publisher** エージェントが Phase 5 で使用する。

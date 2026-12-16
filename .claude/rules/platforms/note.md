@@ -1,3 +1,10 @@
+---
+paths:
+  - "note/**"
+  - "articles/*/05-note.md"
+  - "_templates/05-note.md"
+---
+
 # note プラットフォーム仕様
 
 note（https://note.com）で**日本語記事**を公開する際の仕様・制約・変換ルールをまとめたリファレンス。
