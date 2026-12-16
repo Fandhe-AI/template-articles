@@ -81,6 +81,7 @@ Zenn の作業ディレクトリは `zenn/`（パッケージマネージャは 
 _templates/          フェーズテンプレート（01-05）
 docs/guide/          ガイドドキュメント
 docs/samples/        トップパフォーミング記事サンプル
+docs/agents/         エージェントから移した手順の詳細（docs/agents/<name>/）
 articles/<name>/     各記事（kebab-case）
 zenn/                Zenn の GitHub 連携用（articles/, images/）
 medium/              Medium 公開用の英語記事下書き（articles/, images/）
@@ -91,6 +92,7 @@ scripts/             補助スクリプト（gen-image.sh: Codex CLI 経由の�
   ├── phases/        フェーズ別 XML 構造化プロンプト
   ├── platforms/     公開先プラットフォーム仕様（zenn.md, medium.md, note.md）
   ├── schemas/       JSON-LD テンプレート
+  ├── context-budget.md   context 予算規約（常時ロードの予算・書き足すときの原則）
   ├── brand-identity.md
   ├── entity-dictionary.md
   └── github-actions.md   .github/workflows/ 編集時の方針（Fandhe-AI/actions の参照方針・GitHub Actions のキャッシュ方針）

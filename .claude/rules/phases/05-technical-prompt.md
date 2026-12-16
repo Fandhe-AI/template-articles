@@ -1,3 +1,9 @@
+---
+paths:
+  - "articles/*/05-technical.md"
+  - "_templates/05-technical.md"
+---
+
 # Phase 5: テクニカル基盤・構造化データプロンプト
 
 このプロンプトは **Technical Translator** エージェントが Phase 5 で使用する。

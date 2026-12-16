@@ -1,3 +1,9 @@
+---
+paths:
+  - "articles/*/04-review.md"
+  - "_templates/04-review.md"
+---
+
 # Phase 4: セマンティック・レビュープロンプト
 
 このプロンプトは **Auditor** エージェントが Phase 4 で使用する。

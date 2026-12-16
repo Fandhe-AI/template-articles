@@ -1,3 +1,10 @@
+---
+paths:
+  - "zenn/**"
+  - "articles/*/05-zenn.md"
+  - "_templates/05-zenn.md"
+---
+
 # Zenn プラットフォーム仕様
 
 Zenn（https://zenn.dev）で記事を公開する際の仕様・記法・制約をまとめたリファレンス。

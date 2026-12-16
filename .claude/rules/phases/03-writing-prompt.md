@@ -1,3 +1,9 @@
+---
+paths:
+  - "articles/*/03-draft.md"
+  - "_templates/03-writing.md"
+---
+
 # Phase 3: ハイブリッド執筆プロンプト
 
 このプロンプトは **Module Creator** エージェントが Phase 3 で使用する。

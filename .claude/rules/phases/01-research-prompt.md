@@ -1,3 +1,9 @@
+---
+paths:
+  - "articles/*/01-research.md"
+  - "_templates/01-research.md"
+---
+
 # Phase 1: リサーチ & エンティティ分析プロンプト
 
 このプロンプトは **Strategist & Researcher** エージェントが Phase 1 で使用する。

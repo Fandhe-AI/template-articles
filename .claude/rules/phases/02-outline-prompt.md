@@ -1,3 +1,9 @@
+---
+paths:
+  - "articles/*/02-outline.md"
+  - "_templates/02-outline.md"
+---
+
 # Phase 2: AI 親和性アウトライン設計プロンプト
 
 このプロンプトは **Strategist & Researcher** エージェントが Phase 2 で使用する。
