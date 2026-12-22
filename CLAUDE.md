@@ -78,15 +78,7 @@ Zenn の作業ディレクトリは `zenn/`（パッケージマネージャは 
 ## ディレクトリ構造
 
 ```
-_templates/          フェーズテンプレート（01-05）
-docs/guide/          ガイドドキュメント
-docs/samples/        トップパフォーミング記事サンプル
-docs/agents/         エージェントから移した手順の詳細（docs/agents/<name>/）
-articles/<name>/     各記事（kebab-case）
-zenn/                Zenn の GitHub 連携用（articles/, images/）
-medium/              Medium 公開用の英語記事下書き（articles/, images/）
-note/                note 公開用の日本語記事下書き（articles/, images/）
-scripts/             補助スクリプト（gen-image.sh: Codex CLI 経由の画像生成）
+（.claude/ 以外は docs/claude-md-details.md）
 .claude/agents/      マルチエージェント定義
 .claude/rules/       AI 向けルール・リソース
   ├── phases/        フェーズ別 XML 構造化プロンプト
@@ -95,6 +87,7 @@ scripts/             補助スクリプト（gen-image.sh: Codex CLI 経由の�
   ├── context-budget.md   context 予算規約（常時ロードの予算・書き足すときの原則）
   ├── brand-identity.md
   ├── entity-dictionary.md
+  ├── worktree.md       worktree 運用規約（作成・削除・棚卸し）
   └── github-actions.md   .github/workflows/ 編集時の方針（Fandhe-AI/actions の参照方針・GitHub Actions のキャッシュ方針）
 .claude/skills/      スキル定義
 ```
@@ -116,3 +109,5 @@ scripts/             補助スクリプト（gen-image.sh: Codex CLI 経由の�
 - 各フェーズのドキュメントは `_templates/` のテンプレートに従う
 - README.md の status フィールドを常に最新に保つ
 - git commit は各フェーズの区切りで行う
+- `.claude/rules/worktree.md`: worktree を作成・削除・棚卸しする前に必ず読む（`paths:` 付き。置き場は `_/worktrees/`、操作は `manage-worktrees`）
+- 開発原則: 設計・実装・レビュー・デバッグで判断に迷ったら、`dev-principles` の索引から場面に合う原則を選び、`references/<群>.md` の該当節だけを読む（本書と rules の規約が優先）

@@ -58,6 +58,7 @@ articles/
 │   └── 05-note.md                 # note 公開時の Phase 5
 │
 ├── docs/
+│   ├── claude-md-details.md       # CLAUDE.md から移した詳細
 │   ├── guide/                     # ガイドドキュメント
 │   │   ├── getting-started.md
 │   │   ├── workflow-overview.md
